@@ -1,0 +1,33 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #f4f4f2;
+  color: #1a1a1a;
+  text-align: center;
+  padding: 60px 20px;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+button {
+  font-size: 1rem;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  background: #1a1a1a;
+  color: white;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+button:hover {
+  opacity: 0.85;
+}
+
+footer {
+  margin-top: 60px;
+  font-size: 0.85rem;
+  color: #666;
+}
