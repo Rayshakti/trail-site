@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Margins</title>
+  <meta name="theme-color" content="#2b2118" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
+  <script src="config.js"></script>
+</head>
+<body>
+  <!-- Sign in -->
+  <section id="auth" class="screen hidden">
+    <div class="card auth-card">
+      <h1>Margins</h1>
+      <p class="muted">Our shared library, with room for notes.</p>
+      <form id="auth-form">
+        <input id="auth-name" placeholder="Your name (first time only)" autocomplete="nickname" />
+        <input id="auth-email" type="email" placeholder="Email" required autocomplete="email" />
+        <input id="auth-pass" type="password" placeholder="Password" required minlength="6" autocomplete="current-password" />
+        <button type="submit">Sign in</button>
+        <button type="button" id="signup-btn" class="ghost">Create account</button>
+      </form>
+      <p id="auth-msg" class="muted"></p>
+    </div>
+  </section>
+
+  <!-- Library -->
+  <section id="library" class="screen hidden">
+    <header class="topbar">
+      <h1>Margins</h1>
+      <div class="top-actions">
+        <button id="discover-btn">＋ Free books</button>
+        <label class="btn ghost">Upload<input id="upload" type="file" accept=".epub,application/epub+zip" hidden /></label>
+        <button id="signout-btn" class="ghost">Sign out</button>
+      </div>
+    </header>
+    <nav class="tabs" id="shelf-tabs">
+      <button data-shelf="all" class="active">All</button>
+      <button data-shelf="reading">Reading</button>
+      <button data-shelf="want">Want to read</button>
+      <button data-shelf="finished">Finished</button>
+    </nav>
+    <p id="lib-msg" class="muted center"></p>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <!-- Discover free books -->
+  <dialog id="discover">
+    <form method="dialog" class="dlg-head"><h2>Free books · Project Gutenberg</h2><button class="ghost">✕</button></form>
+    <form id="search-form" class="row">
+      <input id="search-q" placeholder="Search title or author (e.g. Austen, Sherlock)" />
+      <button>Search</button>
+    </form>
+    <p id="search-msg" class="muted"></p>
+    <div id="results" class="results"></div>
+  </dialog>
+
+  <!-- Reader -->
+  <section id="reader" class="screen hidden">
+    <header class="reader-bar">
+      <button id="back-btn" class="ghost">← Library</button>
+      <span id="reader-title"></span>
+      <div class="reader-tools">
+        <button id="toc-btn" class="ghost" title="Contents">☰</button>
+        <button id="font-down" class="ghost">A−</button>
+        <button id="font-up" class="ghost">A+</button>
+        <select id="theme-sel">
+          <option value="light">Light</option>
+          <option value="sepia">Sepia</option>
+          <option value="dark">Dark</option>
+        </select>
+        <button id="notes-btn" class="ghost" title="Highlights">✎</button>
+      </div>
+    </header>
+    <div id="viewer"></div>
+    <button id="prev" class="nav-zone left" aria-label="Previous page"></button>
+    <button id="next" class="nav-zone right" aria-label="Next page"></button>
+    <footer class="reader-foot"><span id="pct">0%</span><span id="partner-pct"></span></footer>
+    <div id="sel-pop" class="sel-pop hidden"><button id="hl-btn">Highlight</button><button id="hl-note-btn">+ Note</button></div>
+  </section>
+
+  <dialog id="toc"><form method="dialog" class="dlg-head"><h2>Contents</h2><button class="ghost">✕</button></form><ul id="toc-list"></ul></dialog>
+  <dialog id="notes"><form method="dialog" class="dlg-head"><h2>Highlights</h2><button class="ghost">✕</button></form><ul id="notes-list"></ul></dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
